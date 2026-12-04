@@ -815,5 +815,33 @@
   });
 })();
 </script>
+  <!-- Buy-intent poll -->
+<div id="poll" style="display:none;position:fixed;left:50%;bottom:20px;transform:translateX(-50%);
+  width:min(92vw,380px);background:#fff4ec;border:2px solid #57203f;border-radius:18px;
+  padding:18px;box-shadow:0 12px 30px rgba(60,21,48,.25);z-index:9999;
+  font-family:'DM Sans',sans-serif;text-align:center;color:#3a1428">
+  <button onclick="closePoll()" aria-label="Close" style="position:absolute;top:8px;right:12px;
+    border:0;background:none;font-size:20px;cursor:pointer;color:#7a5068">×</button>
+  <p id="pollQ" style="margin:6px 0 14px;font-weight:700;font-size:17px">
+    Would you buy Pringles Sunset at the Beach? 🌅</p>
+  <div id="pollBtns">
+    <button onclick="vote('yes')" style="background:#57203f;color:#fff;border:0;border-radius:12px;
+      padding:10px 26px;font-weight:700;margin:0 6px;cursor:pointer">Yes</button>
+    <button onclick="vote('no')" style="background:#f1bd84;color:#3a1428;border:0;border-radius:12px;
+      padding:10px 26px;font-weight:700;margin:0 6px;cursor:pointer">No</button>
+  </div>
+</div>
+<script>
+  function closePoll(){ document.getElementById('poll').style.display='none'; }
+  function vote(answer){
+    if (typeof gtag === 'function') gtag('event','buy_intent',{answer:answer});
+    try { localStorage.setItem('sunsetPoll', answer); } catch(e){}
+    document.getElementById('pollQ').textContent = 'Thanks! 🍍 #ChaseTheSunset';
+    document.getElementById('pollBtns').style.display='none';
+    setTimeout(closePoll, 1800);
+  }
+  var voted = null; try { voted = localStorage.getItem('sunsetPoll'); } catch(e){}
+  if (!voted) setTimeout(function(){ document.getElementById('poll').style.display='block'; }, 5000);
+</script>
 </body>
 </html>
